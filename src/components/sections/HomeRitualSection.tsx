@@ -82,6 +82,23 @@ export function HomeRitualSection() {
           </div>
         </div>
 
+        {/* Lifestyle Campaign Banner */}
+        <div className="mb-10 aspect-[16/7] w-full overflow-hidden bg-[#ECEAE0]">
+          <img
+            src={
+              tab === "morning"
+                ? "/images/rituals/morning-ritual.jpg"
+                : "/images/rituals/evening-ritual.jpg"
+            }
+            alt={
+              tab === "morning"
+                ? "VERDÉA Morning Ritual skincare products in soft morning sunlight"
+                : "VERDÉA Evening Ritual skincare products in warm dusk lighting"
+            }
+            className="w-full h-full object-cover transition-opacity duration-500"
+          />
+        </div>
+
         {/* 4-Step Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {ritualProducts.map((product, index) => (
