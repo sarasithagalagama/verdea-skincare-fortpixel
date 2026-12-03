@@ -2,8 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { COLLECTIONS } from "@/data/collections";
-import { PRODUCTS } from "@/data/products";
-import { ProductVisual } from "@/components/ui/ProductVisual";
+
+const COLLECTION_IMAGES: Record<string, string> = {
+  "morning-ritual": "/images/rituals/morning-ritual.jpg",
+  "evening-ritual": "/images/rituals/evening-ritual.jpg",
+  "everyday-essentials": "/images/campaigns/daily-collection.jpg",
+  "complete-collection": "/images/products/daily-ritual-set/packshot.jpg",
+};
 
 export default function CollectionsPage() {
   return (
@@ -24,9 +29,9 @@ export default function CollectionsPage() {
 
         <div className="pt-12 grid grid-cols-1 md:grid-cols-2 gap-10">
           {COLLECTIONS.map((collection) => {
-            const firstProduct = PRODUCTS.find(
-              (p) => p.slug === collection.productSlugs[0]
-            );
+            const imgSrc =
+              COLLECTION_IMAGES[collection.slug] ||
+              "/images/campaigns/daily-collection.jpg";
             return (
               <Link
                 key={collection.slug}
@@ -34,15 +39,12 @@ export default function CollectionsPage() {
                 className="group block border border-forest/10 bg-[#ECEAE0]/50 hover:bg-sage/20 transition-colors"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#ECEAE0]">
-                  {firstProduct && (
-                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
-                      <ProductVisual
-                        variant={firstProduct.packagingVariant}
-                        name={collection.name}
-                        size={`${collection.productSlugs.length} Products`}
-                      />
-                    </div>
-                  )}
+                  <img
+                    src={imgSrc}
+                    alt={collection.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
                 </div>
                 <div className="p-8 space-y-3">
                   <p className="text-[11px] uppercase tracking-[0.2em] text-olive">

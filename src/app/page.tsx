@@ -32,39 +32,47 @@ export default function HomePage() {
   return (
     <div className="bg-cream text-ink">
       {/* Section 01 — Immersive Beauty Hero */}
-      <section className="relative min-h-[92vh] md:min-h-[94vh] flex items-center bg-forest text-cream overflow-hidden pt-28 pb-20 px-5 md:px-10">
+      <section className="relative min-h-[78vh] md:min-h-[95vh] flex items-end md:items-center bg-forest text-cream overflow-hidden pt-28 pb-12 md:pb-20 px-5 md:px-10">
         {/* Desktop Hero */}
         <img
           src="/images/hero/hero-desktop.jpg"
           alt="Natural beauty portrait with soft botanical leaves in foreground for VERDÉA skincare"
-          className="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover object-[75%_center]"
         />
         {/* Mobile Hero */}
         <img
           src="/images/hero/hero-mobile.jpg"
           alt="VERDÉA botanical skincare mobile campaign portrait"
-          className="md:hidden absolute inset-0 w-full h-full object-cover object-center"
+          className="md:hidden absolute inset-0 w-full h-full object-cover object-[78%_20%]"
         />
-        {/* Subtle dark olive gradient on the left for text readability */}
+        {/* Mobile bottom-up gradient for text readability */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="md:hidden absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(90deg, rgba(35,53,31,0.78) 0%, rgba(35,53,31,0.45) 48%, rgba(35,53,31,0.08) 100%)",
+              "linear-gradient(0deg, rgba(35,53,31,0.88) 0%, rgba(35,53,31,0.45) 45%, rgba(35,53,31,0.12) 100%)",
+          }}
+        />
+        {/* Desktop left-to-right gradient for text readability */}
+        <div
+          className="hidden md:block absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(35,53,31,0.84) 0%, rgba(35,53,31,0.52) 45%, rgba(35,53,31,0.05) 100%)",
           }}
         />
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
-          <div className="max-w-xl space-y-7">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-sage">
+          <div className="max-w-3xl space-y-7">
+            <p className="text-xs uppercase tracking-[0.26em] text-sage">
               VERDÉA — Skin &amp; Nature
             </p>
-            <h1 className="text-[clamp(2.5rem,5.5vw,4.75rem)] font-light leading-[1.06] tracking-tight text-cream">
+            <h1 className="text-[clamp(2.75rem,5.4vw,4.85rem)] font-light leading-[1.06] tracking-tight text-cream">
               Healthy-looking skin.
               <br />
               Everyday confidence.
             </h1>
-            <p className="text-base md:text-lg text-cream/90 max-w-lg leading-relaxed font-light">
+            <p className="text-base md:text-xl text-cream/95 max-w-xl leading-relaxed font-light">
               Thoughtfully imagined skincare, inspired by nature and the beauty of
               everyday rituals.
             </p>
@@ -106,16 +114,16 @@ export default function HomePage() {
       </section>
 
       {/* Section 03 — Featured Collection Campaign */}
-      <section className="py-20 md:py-28 px-5 md:px-10 bg-cream">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 space-y-6">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-olive">
+      <section className="py-16 md:py-24 px-5 md:px-10 bg-cream">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-4 space-y-6">
+            <p className="text-xs uppercase tracking-[0.22em] text-olive">
               The Daily Collection
             </p>
             <h2 className="text-3xl md:text-5xl font-light tracking-tight text-forest leading-[1.1]">
               Find your everyday glow.
             </h2>
-            <p className="text-base text-ink/75 leading-relaxed max-w-md">
+            <p className="text-base text-ink/80 leading-relaxed max-w-md">
               A collection of thoughtfully imagined essentials for simple,
               considered skincare rituals.
             </p>
@@ -130,12 +138,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 overflow-hidden">
+          <div className="lg:col-span-8 overflow-hidden">
             <img
               src="/images/campaigns/daily-collection.jpg"
               alt="VERDÉA Daily Collection arranged on natural ivory limestone pedestals"
               loading="lazy"
-              className="w-full h-auto object-cover"
+              className="w-full h-auto object-cover mix-blend-multiply"
             />
           </div>
         </div>
@@ -231,16 +239,23 @@ export default function HomePage() {
       <HomeRitualSection />
 
       {/* Section 07 — Brand Philosophy */}
-      <section className="py-20 md:py-28 px-5 md:px-10 bg-forest text-cream">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 space-y-6">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-sage">
+      <section className="relative py-28 md:py-36 px-5 md:px-10 bg-forest text-cream overflow-hidden">
+        <img
+          src="/images/brand/philosophy-botanical.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
+        />
+        <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-4 space-y-6">
+            <p className="text-xs uppercase tracking-[0.22em] text-sage">
               Our Philosophy
             </p>
             <h2 className="text-3xl md:text-5xl font-light tracking-tight text-cream leading-[1.1]">
               Beauty with intention.
             </h2>
-            <p className="text-base text-cream/80 leading-relaxed">
+            <p className="text-base text-cream/85 leading-relaxed">
               A quieter approach to skincare, inspired by the natural world and
               the rituals that shape our everyday lives.
             </p>
@@ -255,7 +270,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               {
                 title: "Botanical Inspiration",
@@ -272,7 +287,7 @@ export default function HomePage() {
             ].map((panel) => (
               <div
                 key={panel.title}
-                className="relative aspect-[3/4] rounded-md overflow-hidden group"
+                className="relative aspect-[3/4] rounded-lg overflow-hidden group shadow-xl"
               >
                 <img
                   src={panel.img}
@@ -280,9 +295,9 @@ export default function HomePage() {
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/20 to-transparent" />
-                <div className="absolute bottom-5 inset-x-5">
-                  <h3 className="text-lg font-light text-cream">{panel.title}</h3>
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/25 to-transparent" />
+                <div className="absolute bottom-6 inset-x-6">
+                  <h3 className="text-xl font-light text-cream">{panel.title}</h3>
                 </div>
               </div>
             ))}

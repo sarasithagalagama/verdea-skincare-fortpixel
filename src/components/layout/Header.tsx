@@ -98,7 +98,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-[13px] tracking-[0.12em] uppercase transition-opacity hover:opacity-70 ${
+                  className={`text-sm tracking-[0.12em] uppercase transition-opacity hover:opacity-75 ${
                     active ? "underline underline-offset-8 decoration-1" : ""
                   }`}
                 >

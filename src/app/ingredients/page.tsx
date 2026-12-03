@@ -20,33 +20,35 @@ export default function IngredientsPage() {
           </p>
         </div>
 
-        <div className="pt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="pt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {INGREDIENTS.map((ingredient) => (
             <Link
               key={ingredient.slug}
               href={`/ingredients/${ingredient.slug}`}
-              className="group p-7 bg-[#ECEAE0]/60 border border-forest/10 hover:bg-sage/25 transition-colors flex flex-col justify-between space-y-6"
+              className="group border border-forest/10 bg-[#ECEAE0]/60 hover:bg-sage/25 transition-colors flex flex-col justify-between"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-olive">
-                    {ingredient.botanicalName}
-                  </span>
-                  <span
-                    className="w-3 h-3 rounded-full"
-                    style={{ backgroundColor: ingredient.tone }}
-                  />
-                </div>
+              <div className="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src={`/images/ingredients/${ingredient.slug}.jpg`}
+                  alt={ingredient.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-7 space-y-3">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-olive">
+                  {ingredient.botanicalName}
+                </span>
                 <h2 className="text-2xl font-light text-forest group-hover:underline underline-offset-4">
                   {ingredient.name}
                 </h2>
                 <p className="text-sm text-ink/75 leading-relaxed">
                   {ingredient.shortSummary}
                 </p>
+                <span className="inline-flex items-center gap-1.5 pt-2 text-xs uppercase tracking-[0.15em] text-forest">
+                  Explore Note <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] text-forest">
-                Explore Note <ArrowRight className="w-3.5 h-3.5" />
-              </span>
             </Link>
           ))}
         </div>
